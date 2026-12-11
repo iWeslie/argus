@@ -141,6 +141,7 @@ AI-agent data currently comes from Claude Code transcripts in `~/.claude/project
 | `?cinema=1` | cinema mode |
 | `?expand=gpu` | open one panel in the inspector |
 | `?paper=P20` | preselect a ring item |
+| `?layout=34` | 3:4 portrait wall: rails beside a tall stage, deck as 4 × 3 (portrait screens, 3:4 video) |
 | `?pause=1` | start paused |
 | `?q=2` | quality 0 / 1 / 2 |
 | `?solo=ring,network` | render only these stage layers |

@@ -154,6 +154,7 @@ AI agent 数据目前来自 Claude Code 的会话记录 `~/.claude/projects/**/*
 | `?cinema=1` | 影院模式 |
 | `?expand=gpu` | 直接放大某个面板 |
 | `?paper=P20` | 预选一篇论文 |
+| `?layout=34` | 3:4 竖版大屏：两侧面板夹着高舞台，底部 4 × 3（竖屏显示器、3:4 视频） |
 | `?pause=1` | 暂停 |
 | `?q=2` | 画质（0 / 1 / 2） |
 | `?solo=ring,network` | 只渲染指定舞台模块 |

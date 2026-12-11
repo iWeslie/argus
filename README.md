@@ -14,7 +14,7 @@ WebGL2 in the browser, Swift + Metal at 120 Hz on iPad. Zero dependencies.
 
 English · [简体中文](README.zh-CN.md)
 
-<a href="docs/media/argus-web-demo.mp4"><img src="docs/media/argus-preview.gif" alt="ARGUS: a spinning data ring, a neural network and agent-dispatch fibers surrounded by 20 instrument panels" width="100%"></a>
+<a href="docs/media/argus-web-demo.mp4"><img src="docs/media/argus-preview.webp" alt="ARGUS: a spinning data ring, a neural network and agent-dispatch fibers surrounded by 20 instrument panels" width="100%"></a>
 
 **[▶ Open the live demo](https://iweslie.github.io/argus/)** (simulated data, runs in your browser) · [Full 2-min video](docs/media/argus-web-demo.mp4) · [iPad video](docs/media/argus-ipad-demo.mp4)
 

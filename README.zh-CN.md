@@ -17,7 +17,7 @@
 
 [English](README.md) · 简体中文 · [在线演示](https://iweslie.github.io/argus/) · [快速开始](#快速开始) · [演示视频](#演示视频) · [操作](#操作) · [架构与数据流](#架构与数据流) · [iPad 版](#ipad-版)
 
-<a href="docs/media/argus-web-demo.mp4"><img src="docs/media/argus-preview.gif" alt="ARGUS 动态预览（点击观看完整演示视频）" width="100%"></a>
+<a href="docs/media/argus-web-demo.mp4"><img src="docs/media/argus-preview.webp" alt="ARGUS 动态预览（点击观看完整演示视频）" width="100%"></a>
 
 <sub>↑ 动态预览，点击观看 2 分钟完整演示（1080p）</sub>
 

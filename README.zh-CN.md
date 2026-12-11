@@ -2,7 +2,7 @@
 
 # ARGUS
 
-**百目 · 一块为 Claude Code 打造的科幻 FUI 实时遥测大屏**
+**百目 · 一块适用于任何电脑的科幻 FUI 实时遥测大屏**
 
 旋转的数据转盘、神经网络、光纤调度束、径向光流，加上 20 个彼此联动的仪表面板。<br>
 网页版用 **WebGL2**，iPad 原生版用 **Swift + Metal（120 Hz）**。零依赖，双击就能跑。
@@ -29,11 +29,11 @@
 
 ## 为什么是 ARGUS
 
-希腊神话里的 Argus 有一百只眼睛，永远有几只醒着。这块屏也一样：它同时盯着 **64 篇论文 × 12 个 agent × 11 种方法 × 28 个参考场景**，再加上这台机器的 CPU、内存、网络和 Claude Code 会话。所有视图共享同一个数据源：一次 agent 派发会同时点亮光纤、落到转盘上对应论文的扇区、抬高该角度的光流、写进日志、推动进度条。
+希腊神话里的 Argus 有一百只眼睛，永远有几只醒着。这块屏也一样：它同时盯着 **64 篇论文 × 12 个 agent × 11 种方法 × 28 个参考场景**，再加上这台电脑的进程、CPU、内存、GPU、网络，以及 AI 编程 agent 的活动。目标是做成任何电脑都能用的遥测大屏：真实数据目前支持 macOS，Linux 和 Windows 是下一步；其他系统上页面照样能跑，显示模拟数据。所有视图共享同一个数据源：一次 agent 派发会同时点亮光纤、落到转盘上对应论文的扇区、抬高该角度的光流、写进日志、推动进度条。
 
 - **电影级舞台**：HDR + MSAA + 辉光 + 长曝光拖尾，5 个镜头自动运镜（INGEST → EXTRACT → BUILD → VALIDATE → REVIEW）
 - **20 个仪表面板**：进程表、CPU 核心、内存压力、GPU 张量核心、token 流、注意力头、训练曲线、粒子求解器、差异场、延迟直方图、网络包流、事件总线……每个面板都能点开放大成检查器
-- **真实数据模式**：运行本地服务后，能从这台 Mac 和 Claude Code 读到的数据全部换成真实数据，每个面板标注 `LIVE` / `MIXED` / `SIM`
+- **真实数据模式**：运行本地服务后，能从这台 Mac（以及 Claude Code 的本地日志，如果你用它）读到的数据全部换成真实数据，每个面板标注 `LIVE` / `MIXED` / `SIM`
 - **全交互**：平移、缩放、旋转、俯仰、悬停详情、选中论文时全屏联动高亮、影院模式、键盘全覆盖
 - **同时支持 iPad**：Swift + Metal 原生重写，触控、Apple Pencil、触控板、键盘都能用，ProMotion 120 Hz
 - **零依赖**：网页版没有 npm 包、没有构建框架，单个 HTML 文件即可离线运行
@@ -141,7 +141,7 @@ iPad 上的触控操作见 [iPad 版](#ipad-版)。
 | AGENTS / DISPATCH | MIXED | 真实 Claude 会话占据部分槽位 |
 | 其余面板 | SIM | 论文复现主题的演示数据 |
 
-Claude 数据来自 `~/.claude/projects/**/*.jsonl`：启动时回读最近 24 小时，之后只读增量。
+AI agent 数据目前来自 Claude Code 的会话记录 `~/.claude/projects/**/*.jsonl`：启动时回读最近 24 小时，之后只读增量。没有这些记录时，相关面板保持模拟，系统面板照常显示真实数据。
 
 **隐私**：服务只监听 `127.0.0.1`，拒绝其他 Host 头，不发 CORS 头，其他网站读不到；数据不离开本机。录屏或截图分享时，建议加 `?live=0` 切回纯模拟。
 
@@ -242,10 +242,10 @@ xcrun simctl boot "ARGUS iPad" && open -a Simulator && xcrun simctl install "ARG
 
 ARGUS 是一个**实验性的展示作品**，在 Apple Silicon（M4）+ Chrome / Safari 上测试。
 
-- **画面里很大一部分是"剧情"，不是你的数据。** 转盘、神经网络和光纤跟随一条模拟的"论文复现"流水线（64 篇论文、12 个 agent）。真实数据模式会接管系统和 Claude Code 相关面板（8 个 `LIVE`、2 个 `MIXED`），其余仍是 `SIM`，每个面板都标明了来源。
+- **画面里很大一部分是"剧情"，不是你的数据。** 转盘、神经网络和光纤跟随一条模拟的"论文复现"流水线（64 篇论文、12 个 agent）。真实数据模式会接管系统和 AI agent 相关面板（8 个 `LIVE`、2 个 `MIXED`），其余仍是 `SIM`，每个面板都标明了来源。
 - **真实数据模式只支持 macOS**，依赖 `ps`、`vm_stat`、`nettop`、`ioreg`、`pmset`。Linux / Windows 上页面能跑，但只有模拟数据。
 - **费用是按 token 数估算的**，不是账单。
-- **iPad 版需要自己用 Xcode 编译**，没有上架 App Store；它只读 iPad 本机的数据，读不到 Mac 上的 Claude Code 会话。
+- **iPad 版需要自己用 Xcode 编译**，没有上架 App Store；它只读 iPad 本机的数据，读不到 Mac 上的数据。
 
 ## 目录结构
 
@@ -261,7 +261,7 @@ argus/
 │   │   ├── main.js            启动、主循环、页眉 KPI、快捷键、检查器
 │   │   ├── stage/             WebGL2 舞台：gl.js 框架 + streaks / network / ring / fibers / overlay
 │   │   └── panels/            20 个面板
-│   ├── server.mjs             本地数据服务（系统指标 + Claude Code 会话，SSE 推送）
+│   ├── server.mjs             本地数据服务（系统指标 + agent 日志，SSE 推送）
 │   ├── build.mjs              单文件打包脚本
 │   └── dist/argus.html        打包产物（可直接双击）
 ├── ipad/                      iPad 原生版（Swift + Metal）

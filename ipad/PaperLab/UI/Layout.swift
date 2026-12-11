@@ -131,7 +131,7 @@ enum Layout {
         if L.short { L.panelPad = Pad(t: 6, r: 9, b: 5, l: 9); L.phMargin = 4; L.railFootHidden = true }
 
         // ---------------------------------------------------------------- header metrics
-        let brandW = max(width("CLAUDE CODE / ARGUS", f.h1, 0.035), width("RESEARCH PAPERS → REPRODUCIBLE EXPERIMENTS", f.sub, 0.09))
+        let brandW = max(width("ARGUS / TELEMETRY", f.h1, 0.035), width("RESEARCH PAPERS → REPRODUCIBLE EXPERIMENTS", f.sub, 0.09))
         let brandH = f.h1 * 1.45 + 3 + f.sub * 1.45
         let btnLabels = ["AUTO", "CINEMA", "Q:MED", "RESUME", "?"]
         var btnW = btnLabels.map { width($0, f.button, 0.08) + 14 + 2 }

@@ -115,7 +115,7 @@ final class Header {
         let b = L.brand
         ctx.font = PL.font(f.h1, 800); ctx.letterSpacing = f.h1 * 0.035; ctx.fillStyle = Color(hex: "#f2f2f2")
         let h1Base = Double(b.minY) + Layout.baseline(f.h1, 1.45)
-        ctx.fillText("CLAUDE CODE / ARGUS", Double(b.minX), h1Base)
+        ctx.fillText("ARGUS / TELEMETRY", Double(b.minX), h1Base)
         ctx.font = PL.font(f.sub, 400); ctx.letterSpacing = f.sub * 0.09; ctx.fillStyle = PL.C.dim
         let subTop = Double(b.minY) + f.h1 * 1.45 + 3
         ctx.fillText("RESEARCH PAPERS → REPRODUCIBLE EXPERIMENTS", Double(b.minX), subTop + Layout.baseline(f.sub, 1.45))

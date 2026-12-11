@@ -2,8 +2,8 @@
 
 # ARGUS
 
-**A sci-fi FUI dashboard for Claude Code.**<br>
-Watch your agent sessions and your Mac in real time, rendered like a film HUD:<br>
+**A sci-fi FUI system monitor for any computer.**<br>
+Processes, CPU, memory, GPU, network and AI-agent activity in real time, rendered like a film HUD:<br>
 WebGL2 in the browser, Swift + Metal at 120 Hz on iPad. Zero dependencies.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-black.svg)](LICENSE)
@@ -30,16 +30,18 @@ No `npm install`, no build step, no sudo. Or just double-click [`web/dist/argus.
 
 ## Why
 
-Claude Code works in a terminal: a scroll of tool calls and diffs. ARGUS gives it the screen a sci-fi film would: every tool call becomes a fiber of light fired from a neural network into a spinning data ring, while 20 instrument panels track tokens, latency, processes, CPU cores, memory pressure and network traffic.
+System monitors show a computer as tables and sparklines. ARGUS gives it the screen a sci-fi film would: a spinning data ring, a neural network and fibers of light at the centre, and 20 instrument panels tracking processes, CPU cores, memory pressure, GPU, network traffic and, if you run AI coding agents, their tokens, latency and tool calls.
 
-It is a display piece first. It is built to sit on a second monitor or an iPad next to you while the agent works, not to replace a usage report.
+The goal is one telemetry wall for any machine: point it at a computer and watch it run. Live data works on macOS today, with Linux and Windows collectors as the next step; everywhere else the page runs on simulated data.
+
+It is a display piece first. It is built to sit on a second monitor or an iPad next to you while the machine works, not to replace Activity Monitor or a usage report.
 
 ## Highlights
 
 - **Cinematic stage**: HDR, 4× MSAA, bloom and long-exposure trails, with an autopilot camera cutting between five shots (INGEST → EXTRACT → BUILD → VALIDATE → REVIEW).
 - **20 linked panels**: process table, CPU cores, memory pressure, GPU tensor cores, token stream, attention heads, loss curve, particle solver, difference field, latency histogram, packet flow, event bus and more. Click any title to open it full size.
 - **One source of truth**: a single dispatch lights a fiber, lands on a ring segment, lifts the light streaks at that angle, writes the log and advances the progress bars, all on the same frame.
-- **Live mode**: with the local server running, every number that can be read from your Mac and your Claude Code logs is real. Each panel is labelled `LIVE`, `MIXED` or `SIM`.
+- **Live mode**: with the local server running, every number that can be read from your Mac (and from Claude Code's local logs, if you use it) is real. Each panel is labelled `LIVE`, `MIXED` or `SIM`.
 - **Fully interactive**: pan, zoom, rotate, tilt, hover cards, click to select, cinema mode, full keyboard control.
 - **iPad native**: a line-by-line Swift + Metal port with touch, Apple Pencil hover, trackpad and keyboard, at ProMotion 120 Hz.
 - **Zero dependencies**: no npm packages and no framework. The whole web version builds into one HTML file that works offline.
@@ -75,7 +77,7 @@ You need a WebGL2 browser (Chrome, Edge, Safari 17+, Firefox). **Node.js 18+** i
 
 | Mode | How | Data |
 |---|---|---|
-| **Live** (macOS) | `npm run dev`, then open <http://127.0.0.1:7777> | your Mac + Claude Code |
+| **Live** (macOS) | `npm run dev`, then open <http://127.0.0.1:7777> | your Mac (+ Claude Code logs, if present) |
 | **Offline single file** | double-click [`web/dist/argus.html`](web/dist/argus.html) (fonts embedded) | simulated |
 | **Online** | <https://iweslie.github.io/argus/> | simulated |
 | **Dev** | open [`web/index.html`](web/index.html) (multi-file, Google Fonts) | simulated |
@@ -125,7 +127,7 @@ Server flags: `node web/server.mjs --port 7777 --backfill-hours 24`
 | AGENTS / DISPATCH | MIXED | real Claude sessions take some of the slots |
 | everything else | SIM | demo data |
 
-Claude data comes from `~/.claude/projects/**/*.jsonl`: the last 24 h on start, then only new lines.
+AI-agent data currently comes from Claude Code transcripts in `~/.claude/projects/**/*.jsonl` (the last 24 h on start, then only new lines). Without them, those panels stay simulated and the system panels still run live.
 
 **Privacy**: the server binds to `127.0.0.1` only, rejects foreign `Host` headers and sends no CORS headers, so other websites cannot read it. Nothing leaves your machine. Add `?live=0` before you record or screenshot.
 
@@ -228,10 +230,10 @@ Six panels read real iPad data (threads, CPU cores, memory, frame rate / thermal
 
 ARGUS is an **experimental display piece**, tested on Apple Silicon (M4) with Chrome and Safari.
 
-- **Much of the screen is a story, not your data.** The ring, network and fibers follow a simulated "paper reproduction" pipeline (64 items, 12 agents). Live mode replaces the system and Claude Code panels (8 `LIVE`, 2 `MIXED`); the rest stays `SIM`, and every panel says which it is.
+- **Much of the screen is a story, not your data.** The ring, network and fibers follow a simulated "paper reproduction" pipeline (64 items, 12 agents). Live mode replaces the system and AI-agent panels (8 `LIVE`, 2 `MIXED`); the rest stays `SIM`, and every panel says which it is.
 - **Live mode is macOS only.** It relies on `ps`, `vm_stat`, `nettop`, `ioreg` and `pmset`. On Linux and Windows the page runs, simulated.
 - **The cost figure is an estimate** from token counts, not a bill.
-- **iPad is build-from-source.** It is not on the App Store and reads iPad data only, not your Mac's Claude Code sessions.
+- **iPad is build-from-source.** It is not on the App Store and reads the iPad's own data only, not your Mac's.
 
 ## Project layout
 
@@ -246,7 +248,7 @@ argus/
 │   ├── js/main.js        boot, main loop, header KPIs, shortcuts, inspector
 │   ├── js/stage/         WebGL2 stage: gl.js + streaks / network / ring / fibers / overlay
 │   ├── js/panels/        the 20 panels
-│   ├── server.mjs        local data server (system metrics + Claude Code logs, SSE)
+│   ├── server.mjs        local data server (system metrics + agent logs, SSE)
 │   ├── build.mjs         single-file bundler
 │   └── dist/argus.html   the bundle (double-click to run)
 ├── ipad/                 native iPad version (Swift + Metal, xcodegen)

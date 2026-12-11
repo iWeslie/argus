@@ -1,7 +1,7 @@
 {
   "name": "argus",
   "version": "1.0.0",
-  "description": "A sci-fi FUI dashboard for Claude Code: live visualization of agent sessions and Mac telemetry. WebGL2 in the browser, Metal on iPad.",
+  "description": "A sci-fi FUI system monitor for any computer: processes, CPU, memory, GPU, network and AI-agent activity, live, rendered like a film HUD. WebGL2 in the browser, Metal on iPad.",
   "private": true,
   "type": "module",
   "license": "MIT",
@@ -25,6 +25,7 @@
     "cyberpunk",
     "metal",
     "ipad",
-    "claude-code"
+    "system-monitor",
+    "telemetry"
   ]
 }

@@ -2,7 +2,7 @@
 
 # ARGUS
 
-**A sci-fi FUI mission-control wall for Claude Code.**<br>
+**A sci-fi FUI dashboard for Claude Code.**<br>
 Watch your agent sessions and your Mac in real time, rendered like a film HUD:<br>
 WebGL2 in the browser, Swift + Metal at 120 Hz on iPad. Zero dependencies.
 

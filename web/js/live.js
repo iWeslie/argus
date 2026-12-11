@@ -264,7 +264,9 @@
     setState(LIVE.state);
   }
   function connect() {
-    if (!/^https?:$/.test(location.protocol) || PL.params.get('live') === '0') { setState(location.protocol === 'file:' ? 'file' : 'off'); return; }
+    // the data server only ever runs on this machine: a hosted copy (e.g. GitHub Pages) stays simulated unless ?live=1
+    const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    if (!/^https?:$/.test(location.protocol) || PL.params.get('live') === '0' || (!local && PL.params.get('live') !== '1')) { setState(location.protocol === 'file:' ? 'file' : 'off'); return; }
     setState('connecting');
     const es = new EventSource('/api/stream');
     const on = (name, fn) => es.addEventListener(name, (ev) => { try { fn(JSON.parse(ev.data)); } catch (err) { PL.reportError('live:' + name, err); } });

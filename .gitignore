@@ -22,3 +22,5 @@ reference/
 
 # Claude Code local settings
 .claude/settings.local.json
+# Launch plan and post drafts (local only, not published)
+launch/

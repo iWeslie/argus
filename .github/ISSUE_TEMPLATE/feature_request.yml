@@ -1,0 +1,14 @@
+name: Idea / feature request
+description: A new panel, a new data source, a better interaction
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to see?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it be useful or cool?

@@ -1,0 +1,30 @@
+name: Bug report
+description: Something looks wrong, crashes, or won't start
+labels: [bug]
+body:
+  - type: dropdown
+    id: target
+    attributes:
+      label: Which version?
+      options: [Web (browser), Web live mode (npm run dev), iPad / Mac Catalyst]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, what you saw. A screenshot helps a lot.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "e.g. Chrome 131 / macOS 15 / M2, or iPadOS 18 / iPad Pro"
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Console output (web) or Xcode log (iPad)
+      render: text

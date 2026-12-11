@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARGUS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============================== HEADER ============================== -->
+  <header id="top">
+    <div class="brand">
+      <h1>CLAUDE CODE / ARGUS</h1>
+      <div class="sub">RESEARCH PAPERS → REPRODUCIBLE EXPERIMENTS</div>
+    </div>
+    <div class="stats">
+      <!-- each stat gets a 6px micro-mark of the data behind it (canvas.kv, drawn by main.js) -->
+      <div class="stat" data-k="papers" title="Papers by pipeline stage (bright = an agent is on it; green / pink = last validation)"><label>PAPERS</label><b id="st-papers">64</b></div>
+      <div class="stat" data-k="agents" title="Agents: pink = dispatching (in flight), white = working, grey = idle"><label>AGENTS</label><b id="st-agents">12</b></div>
+      <div class="stat" data-k="methods" title="Methods: green = matched, pink = further review"><label>METHODS</label><b id="st-methods">11</b></div>
+      <div class="stat" data-k="scenes" title="Reference scenes with matched papers"><label>REF. SCENES</label><b id="st-scenes">28</b></div>
+      <div class="stat warn" data-k="review" title="Methods needing further review · last 60 s"><label><span class="opt">FURTHER </span>REVIEW</label><b id="st-review">4</b></div>
+      <div class="stat x" data-k="tps" title="Model tokens per second · last 60 s"><label>TOKENS / S</label><b id="st-tps">0</b></div>
+      <div class="stat x" data-k="matched" title="Papers whose last validation matched · last 60 s"><label>PAPERS MATCHED</label><b><span id="st-matched">0</span><i class="d" id="st-matched-d"></i></b></div>
+      <div class="stat x" title="Lab session uptime"><label>UPTIME</label><b id="st-uptime">00:00:00</b></div>
+    </div>
+    <div class="ctrl">
+      <div class="clock"><span id="clk">--:--:--</span><i id="fps">-- FPS</i></div>
+      <div class="btns">
+        <button id="b-auto" class="on" title="Autopilot camera (A)">AUTO</button>
+        <button id="b-cine" title="Cinema mode (C)">CINEMA</button>
+        <button id="b-q" title="Render quality (Q)">Q:HI</button>
+        <button id="b-pause" title="Pause simulation (Space)">PAUSE</button>
+        <button id="b-help" title="Keyboard shortcuts (?)">?</button>
+      </div>
+    </div>
+    <div class="phasebar" id="phasebar"><!-- filled by main.js --></div>
+  </header>
+
+  <!-- ============================== LEFT RAIL ============================== -->
+  <aside id="rail-l" class="rail">
+    <section class="panel" data-panel="procs" style="--w:1.5">
+      <div class="ph"><h3>SYSTEM / PROCESS TABLE</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+      <div class="pf"></div>
+    </section>
+    <section class="panel" data-panel="cores" style="--w:1">
+      <div class="ph"><h3>CPU / CORE LOAD</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+      <div class="pf"></div>
+    </section>
+    <section class="panel" data-panel="memory" style="--w:0.9">
+      <div class="ph"><h3>MEMORY / PRESSURE</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+      <div class="pf"></div>
+    </section>
+    <section class="panel" data-panel="host" style="--w:0.9">
+      <div class="ph"><h3>HOST / LIVE TELEMETRY</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+      <div class="pf"></div>
+    </section>
+  </aside>
+
+  <!-- ============================== STAGE ============================== -->
+  <main id="stage-wrap">
+    <canvas id="stage"></canvas>
+    <div id="overlay"></div>
+    <div id="stage-hud"></div>
+  </main>
+
+  <!-- ============================== RIGHT RAIL ============================== -->
+  <aside id="rail-r" class="rail">
+    <section class="panel" data-panel="gpu" style="--w:1.1">
+      <div class="ph"><h3>GPU / TENSOR CORES</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+      <div class="pf"></div>
+    </section>
+    <section class="panel" data-panel="tokens" style="--w:1">
+      <div class="ph"><h3>MODEL / TOKEN STREAM</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+      <div class="pf"></div>
+    </section>
+    <section class="panel" data-panel="attention" style="--w:1">
+      <div class="ph"><h3>ATTENTION / HEAD ACTIVITY</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+      <div class="pf"></div>
+    </section>
+    <section class="panel" data-panel="training" style="--w:1">
+      <div class="ph"><h3>TRAINING / LOSS CURVE</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+      <div class="pf"></div>
+    </section>
+  </aside>
+
+  <!-- ============================== DECK (bottom) ============================== -->
+  <section id="deck">
+    <section class="panel" data-panel="feed" style="grid-area:feed">
+      <div class="ph"><h3>INVESTIGATION FEED</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+    </section>
+    <section class="panel" data-panel="solver" style="grid-area:solver">
+      <div class="ph"><h3>ADVECTION / PARTICLE SOLVER</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+    </section>
+    <section class="panel" data-panel="workspace" style="grid-area:work">
+      <div class="ph"><h3>METHOD WORKSPACE</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+    </section>
+    <section class="panel" data-panel="diff" style="grid-area:diff">
+      <div class="ph"><h3>SHARED SCENE / DIFFERENCE FIELD</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+      <div class="pf"></div>
+    </section>
+    <section class="panel" data-panel="pipeline" style="grid-area:pipe">
+      <div class="ph"><h3>PIPELINE / PAPER STATES</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+      <div class="pf"></div>
+    </section>
+    <section class="panel" data-panel="latency" style="grid-area:lat">
+      <div class="ph"><h3>LATENCY / HISTOGRAM</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+      <div class="pf"></div>
+    </section>
+    <section class="panel" data-panel="routes" style="grid-area:route">
+      <div class="ph"><h3>SOURCE / EXTRACTION ROUTES</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+      <div class="pf"></div>
+    </section>
+    <section class="panel" data-panel="validation" style="grid-area:valid">
+      <div class="ph"><h3>VALIDATION / SAMPLE BUFFER</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+      <div class="pf"></div>
+    </section>
+    <section class="panel" data-panel="agents" style="grid-area:agents">
+      <div class="ph"><h3>12 AGENTS / DISPATCH</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+      <div class="pf"></div>
+    </section>
+    <section class="panel" data-panel="index" style="grid-area:index">
+      <div class="ph"><h3>METHOD / REFERENCE INDEX</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+      <div class="pf"></div>
+    </section>
+    <section class="panel" data-panel="netio" style="grid-area:net">
+      <div class="ph"><h3>NETWORK / PACKET FLOW</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+      <div class="pf"></div>
+    </section>
+    <section class="panel" data-panel="bus" style="grid-area:bus">
+      <div class="ph"><h3>EVENT BUS / TRACE</h3><span class="pm"></span></div>
+      <div class="pb"></div>
+      <div class="pf"></div>
+    </section>
+  </section>
+</div>
+
+<div id="help" hidden>
+  <div class="help-card">
+    <h3>KEYBOARD / MOUSE</h3>
+    <dl>
+      <dt>1 – 5</dt><dd>jump to camera shot</dd>
+      <dt>A</dt><dd>toggle autopilot camera</dd>
+      <dt>C</dt><dd>cinema mode (stage only)</dd>
+      <dt>Q</dt><dd>cycle render quality</dd>
+      <dt>Space</dt><dd>pause / resume simulation</dd>
+      <dt>B</dt><dd>toggle bloom</dd>
+      <dt>drag</dt><dd>pan the stage</dd>
+      <dt>wheel / pinch</dt><dd>zoom toward the cursor</dd>
+      <dt>+ / −</dt><dd>zoom in / out</dd>
+      <dt>shift + drag</dt><dd>rotate / tilt (levels back to top-down)</dd>
+      <dt>dbl-click</dt><dd>reset to autopilot</dd>
+      <dt>click a paper</dt><dd>select it in every panel</dd>
+      <dt>click panel title</dt><dd>inspect panel</dd>
+      <dt>← / →</dt><dd>previous / next panel (inspector)</dd>
+      <dt>Esc</dt><dd>close inspector / help, then clear selection</dd>
+    </dl>
+  </div>
+</div>
+
+<!-- core -->
+<script src="js/core.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/live.js"></script>
+<!-- stage -->
+<script src="js/stage/gl.js"></script>
+<script src="js/stage/streaks.js"></script>
+<script src="js/stage/network.js"></script>
+<script src="js/stage/ring.js"></script>
+<script src="js/stage/fibers.js"></script>
+<script src="js/stage/overlay.js"></script>
+<!-- panels -->
+<script src="js/panels/feed.js"></script>
+<script src="js/panels/solver.js"></script>
+<script src="js/panels/workspace.js"></script>
+<script src="js/panels/diff.js"></script>
+<script src="js/panels/routes.js"></script>
+<script src="js/panels/validation.js"></script>
+<script src="js/panels/agents.js"></script>
+<script src="js/panels/index.js"></script>
+<script src="js/panels/system.js"></script>
+<script src="js/panels/compute.js"></script>
+<script src="js/panels/ops.js"></script>
+<!-- boot -->
+<script src="js/main.js"></script>
+</body>
+</html>

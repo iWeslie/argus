@@ -1,0 +1,30 @@
+{
+  "name": "argus",
+  "version": "1.0.0",
+  "description": "ARGUS — a sci-fi FUI telemetry wall for Claude Code: WebGL2 web dashboard + native iPad app (Swift + Metal, 120 Hz).",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node web/server.mjs",
+    "start": "node web/server.mjs",
+    "build": "node web/build.mjs",
+    "build:nofont": "node web/build.mjs --no-font",
+    "ipad:gen": "cd ipad && xcodegen generate",
+    "ipad:open": "cd ipad && open PaperLab.xcodeproj"
+  },
+  "keywords": [
+    "dashboard",
+    "data-visualization",
+    "webgl2",
+    "fui",
+    "sci-fi",
+    "cyberpunk",
+    "metal",
+    "ipad",
+    "claude-code"
+  ]
+}

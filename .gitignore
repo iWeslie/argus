@@ -1,0 +1,24 @@
+# OS / editors
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Web build cache (re-downloaded by `npm run build`)
+web/.fontcache/
+
+# Xcode / iPad
+ipad/build/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+
+# Local-only assets (the original reference video is not ours to redistribute)
+reference/
+
+# Claude Code local settings
+.claude/settings.local.json

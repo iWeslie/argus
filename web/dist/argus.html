@@ -570,7 +570,49 @@ html.has-x body { overflow: hidden; }
 #sources td .s { display: block; color: var(--faint); }
 #sources tr.k-sim td.n { color: var(--dim); font-weight: 400; }
 
+/* ------------------------------------------------------------------ 3:4 portrait wall (?layout=34)
+   For portrait screens and 3:4 video: header, then the two rails flanking a tall stage, then the
+   deck as a 4 x 3 grid. Wins over the stacked fallback, so it also holds below 1180 px wide. */
+html.l34 {
+  --railw: clamp(230px, 23vw, 340px);
+  --deckh: clamp(380px, 31vh, 560px);
+}
+html.l34 body { overflow: hidden; }
+html.l34 #app {
+  height: 100vh;
+  display: grid;
+  grid-template-columns: var(--railw) minmax(0, 1fr) var(--railw);
+  grid-template-rows: var(--toph) minmax(0, 1fr) var(--deckh);
+  grid-template-areas:
+    "top   top   top"
+    "l     stage r"
+    "deck  deck  deck";
+}
+html.l34 #app.cinema {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: var(--toph) minmax(0, 1fr);
+  grid-template-areas: "top" "stage";
+}
+html.l34 #top { grid-template-columns: auto 1fr auto; grid-template-rows: minmax(0, 1fr) 16px; row-gap: 0; }
+html.l34 #top .stats { grid-column: auto; grid-row: auto; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+html.l34 #top .stats .stat:nth-child(n+5) { display: none; }
+html.l34 .phasebar { grid-row: 2; }
+html.l34 #stage-wrap { height: auto; min-height: 0; touch-action: none; }
+html.l34 .rail { display: flex; flex-direction: column; }
+html.l34 #deck {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    "feed  solver work   diff"
+    "route valid  agents index"
+    "pipe  lat    net    bus";
+}
+html.l34 .panel.expanded { inset: 7vh 5vw !important; }
+html.l34 #xbar { left: 5vw; right: 5vw; top: calc(7vh - 24px); }
+
 </style>
+<script>/* ?layout=34 : 3:4 portrait wall (rails beside the stage, deck as 4 x 3) */
+if (/[?&]layout=(34|portrait)\b/.test(location.search)) document.documentElement.classList.add('l34');</script>
 </head>
 <body>
 <div id="app">

@@ -1,83 +1,53 @@
 <!doctype html>
 <!--
   Source for docs/media/social-preview.png (1280x640): the repository's social preview and the
-  live demo's og:image. The ring is a real render of the web stage (shot 04, zoomed in), saved as
-  social-preview-ring.jpg. To regenerate: render this page at 1280x640 with deviceScaleFactor 2,
-  screenshot the viewport and downscale to 1280x640.
+  live demo's og:image. The background is a real render of the web stage (shot 04, zoomed in),
+  saved as social-preview-ring.jpg. To regenerate: render this page at 1280x640 with
+  deviceScaleFactor 2, screenshot the viewport and downscale to 1280x640.
   Key content stays inside the centre 640x640 square, because chat apps crop previews square.
-  Fonts: Orbitron and Chakra Petch (SIL Open Font License), JetBrains Mono (OFL).
+  Fonts: Michroma (title), Sora (copy), IBM Plex Mono (labels), all SIL Open Font License.
 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Chakra+Petch:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Sora:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root { --cyan: #22f3ff; --mag: #ff2fd2; --ink: #04050a; }
-  html, body { margin: 0; width: 1280px; height: 640px; background: var(--ink); overflow: hidden; }
-  body { position: relative; color: #f4f7ff; font-family: 'Chakra Petch', sans-serif; }
-
-  /* ring: real render, graded cyan/magenta */
-  .ring { position: absolute; left: 50%; top: 50%; width: 1180px; height: 775px; transform: translate(-50%, -50%);
-          background: url(social-preview-ring.jpg) center / cover no-repeat; filter: grayscale(1) contrast(1.25) brightness(1.15);
-          -webkit-mask: radial-gradient(ellipse 580px 400px at 50% 50%, #000 62%, transparent 100%);
-                  mask: radial-gradient(ellipse 580px 400px at 50% 50%, #000 62%, transparent 100%); }
-  .grade { position: absolute; inset: 0; mix-blend-mode: color;
-           background: linear-gradient(115deg, var(--cyan) 0%, #3a7bff 45%, var(--mag) 100%); }
-  .glow  { position: absolute; inset: 0; mix-blend-mode: screen;
-           background: radial-gradient(circle 330px at 50% 50%, rgba(34,243,255,.0) 70%, rgba(34,243,255,.18) 86%, rgba(255,47,210,.0) 100%); }
-  .core  { position: absolute; inset: 0;
-           background: radial-gradient(circle 235px at 50% 50%, rgba(4,5,10,.9) 0%, rgba(4,5,10,.82) 70%, rgba(4,5,10,0) 100%); }
-  .scan  { position: absolute; inset: 0; pointer-events: none; opacity: .35;
-           background: repeating-linear-gradient(to bottom, rgba(0,0,0,.55) 0 1px, transparent 1px 3px); }
-  .vign  { position: absolute; inset: 0; background: radial-gradient(ellipse 760px 420px at 50% 50%, transparent 60%, rgba(4,5,10,.85) 100%); }
-
-  /* centre block */
-  .center { position: absolute; left: 320px; top: 0; width: 640px; height: 640px; display: flex; flex-direction: column;
-            align-items: center; justify-content: center; text-align: center; padding-bottom: 46px; box-sizing: border-box; }
-  .kicker { font: 700 13px 'JetBrains Mono', monospace; letter-spacing: .38em; color: var(--cyan); text-shadow: 0 0 10px rgba(34,243,255,.7); }
-  h1 { margin: 10px 0 4px; font: 900 112px/1 'Orbitron', sans-serif; letter-spacing: .08em; padding-left: .08em; color: #fff;
-       text-shadow: -3px 0 0 rgba(255,47,210,.85), 3px 0 0 rgba(34,243,255,.85), 0 0 34px rgba(34,243,255,.45), 0 0 70px rgba(255,47,210,.3); }
-  .tag { margin-top: 14px; font: 700 27px/1.15 'Chakra Petch', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
-  .tag em { font-style: normal; color: var(--cyan); text-shadow: 0 0 12px rgba(34,243,255,.6); }
-  .bar { width: 300px; height: 2px; margin: 16px 0 0; background: linear-gradient(90deg, transparent, var(--mag) 20%, var(--cyan) 80%, transparent); box-shadow: 0 0 12px rgba(255,47,210,.6); }
-
-  /* top HUD line */
-  .hud { position: absolute; top: 22px; font: 700 12.5px 'JetBrains Mono', monospace; letter-spacing: .2em; color: #c9d3e6; }
-  .hud.l { left: 34px; } .hud.r { right: 34px; text-align: right; }
-  .hud b { color: var(--mag); font-weight: 700; }
-  .bracket { position: absolute; width: 26px; height: 26px; border: 2px solid var(--cyan); filter: drop-shadow(0 0 6px rgba(34,243,255,.8)); }
-  .b1 { left: 14px; top: 14px; border-right: 0; border-bottom: 0; } .b2 { right: 14px; top: 14px; border-left: 0; border-bottom: 0; }
-
-  /* bottom feature band: large, high contrast */
-  .band { position: absolute; left: 0; right: 0; bottom: 0; height: 66px; display: flex; align-items: center; justify-content: center; gap: 18px;
-          background: linear-gradient(to bottom, rgba(4,5,10,.82), rgba(4,5,10,.97)); border-top: 1px solid rgba(34,243,255,.55);
-          box-shadow: 0 -1px 18px rgba(34,243,255,.25); }
-  .band span { font: 600 20px 'Chakra Petch', sans-serif; letter-spacing: .14em; color: #fff; }
-  .band i { width: 6px; height: 6px; background: var(--mag); transform: rotate(45deg); box-shadow: 0 0 8px var(--mag); }
-  .band .ai { color: var(--cyan); text-shadow: 0 0 10px rgba(34,243,255,.6); }
+  html, body { margin: 0; width: 1280px; height: 640px; background: #050506; overflow: hidden; }
+  body { position: relative; font-family: 'IBM Plex Mono', ui-monospace, monospace; color: #e8e8e8; }
+  .bg { position: absolute; left: 50%; top: 50%; width: 1240px; height: 814px; transform: translate(-50%, -50%);
+        background: url(social-preview-ring.jpg) center / cover no-repeat; opacity: .62; filter: saturate(.8); }
+  .shade { position: absolute; inset: 0;
+           background: radial-gradient(circle 250px at 50% 50%, rgba(5,5,6,.93) 0%, rgba(5,5,6,.88) 72%, rgba(5,5,6,.2) 100%),
+                       radial-gradient(ellipse 760px 430px at 50% 50%, transparent 55%, rgba(5,5,6,.85) 100%),
+                       linear-gradient(to bottom, rgba(5,5,6,.65), rgba(5,5,6,0) 16%, rgba(5,5,6,0) 78%, rgba(5,5,6,.92)); }
+  .center { position: absolute; left: 320px; top: 0; width: 640px; height: 640px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-bottom: 24px; box-sizing: border-box; }
+  .kicker { font-size: 14px; letter-spacing: .32em; color: #a8a8a8; }
+  h1 { margin: 16px 0 14px; font: 400 92px/1 'Michroma', sans-serif; letter-spacing: .14em; padding-left: .14em; color: #fff;
+       text-shadow: 0 0 28px rgba(255,255,255,.28); }
+  .rule { width: 380px; height: 1px; background: linear-gradient(90deg, transparent, #8a8a8a, transparent); margin: 4px 0 20px; }
+  .tag { font: 600 27px/1.3 'Sora', sans-serif; letter-spacing: -.005em; }
+  .sub { margin-top: 14px; font: 300 17px/1.6 'Sora', sans-serif; color: #c4c4c4; }
+  .sub b { color: #f0a6c8; font-weight: 400; }
+  .corner { position: absolute; font-size: 13px; letter-spacing: .18em; color: #9a9a9a; }
+  .tl { left: 30px; top: 26px; } .tr { right: 30px; top: 26px; text-align: right; }
+  .foot { position: absolute; left: 30px; right: 30px; bottom: 22px; display: flex; justify-content: space-between; align-items: baseline;
+          font-size: 16px; font-weight: 500; letter-spacing: .16em; color: #e2e2e2; }
+  .foot .url { color: #f0a6c8; letter-spacing: .06em; }
 </style>
 </head>
 <body>
-  <div class="ring"></div>
-  <div class="grade"></div>
-  <div class="glow"></div>
-  <div class="core"></div>
-  <div class="vign"></div>
-  <div class="scan"></div>
-
-  <div class="bracket b1"></div><div class="bracket b2"></div>
-  <div class="hud l">ARGUS<b>://</b>TELEMETRY</div>
-  <div class="hud r">WEBGL2 <b>/</b> METAL 120 HZ <b>/</b> MIT</div>
-
+  <div class="bg"></div>
+  <div class="shade"></div>
+  <div class="corner tl">ARGUS / TELEMETRY</div>
+  <div class="corner tr">SHOT 04 / VALIDATE</div>
   <div class="center">
-    <div class="kicker">// SCI-FI FUI SYSTEM MONITOR</div>
+    <div class="kicker">MISSION CONTROL FOR EVERY MACHINE</div>
     <h1>ARGUS</h1>
-    <div class="tag">Watch <em>any computer</em> run</div>
-    <div class="bar"></div>
+    <div class="rule"></div>
+    <div class="tag">A sci-fi FUI system monitor<br>for any computer</div>
+    <div class="sub">Processes, CPU, memory, GPU, network and AI agents,<br>rendered like a film HUD.<br><b>WebGL2</b> in the browser · <b>Metal</b> on iPad</div>
   </div>
-
-  <div class="band">
-    <span>PROCESSES</span><i></i><span>CPU</span><i></i><span>MEMORY</span><i></i><span>GPU</span><i></i><span>NETWORK</span><i></i><span class="ai">AI AGENTS</span>
-  </div>
+  <div class="foot"><span>WEBGL2 · METAL 120 HZ · ZERO DEPENDENCIES</span><span class="url">github.com/iWeslie/argus</span></div>
 </body>
 </html>
